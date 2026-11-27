@@ -1,0 +1,23 @@
+default: dark
+auto_switch: false
+dark:
+  bg: '#1d2021'
+  hl_bg: '#282828'
+  fg: '#ebdbb2'
+  dim_fg: '#a89984'
+  stroke: '#928374'
+  accent: '#689d6a'
+  code_fg: '#b8bb26'  # Added for code text color
+  sidebar:
+    bg: '#282828'
+    fg: '#ebdbb2'
+light:
+  bg: '#f5f5f5'
+  hl_bg: '#e6e6e6'
+  fg: '#262625'
+  dim_fg: '#40403e'
+  stroke: '#575754'
+  accent: '#db5793'
+  sidebar:
+    bg: '#e6e6e6'
+    fg: '#121211'

@@ -1,0 +1,48 @@
+baseURL = 'https://andrewjoy.co.uk'
+title = 'Andrew Joy Home'
+theme = 'hugo-ficurinia'
+languageCode = "en"
+defaultContentLanguage = "en"
+publishDir = "/var/www/public"
+
+[params]
+ [params.author]
+      name = "Andrew Joy"
+      email = "webmaster@andrewjoy.uk"
+  description = "Andrew's Blog"
+#    author = "Andrew Joy"
+  logo = "/logo.svg"
+  favicon = "/favicon.png"
+  faviconIco = "/favicon.ico"
+  appletouch = "/apple-touch-icon.png"
+  svgicon = "/logo.svg"
+  icon512 = "/android-chrome-512x512.png"
+
+  imageInArticlePreview = true
+
+#    enableShareOnFediverse = true
+
+#    enableRelatedArticles = true
+#    relatedArticlesNum = 2
+  forceRedirect = true
+
+[markup]
+    [markup.highlight]
+        codeFences = true
+        guessSyntax = true
+        lineNos = false
+        lineNumbersInTable = false
+        tabWidth = 4
+        style = "dracula"
+    [markup.tableOfContents]
+        endLevel = 4
+        ordered = false
+        startLevel = 1
+
+[menu]
+    [[menu.main]]
+        identifier = "github"
+        name = "Github"
+        url = "https://github.com/andrewljoy"
+        weight = 99
+
