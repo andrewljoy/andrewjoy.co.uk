@@ -35,3 +35,6 @@ Thumbs.db
 *.pem
 *.p12
 *.pfx
+
+# Local test builds
+/public-test/
