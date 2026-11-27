@@ -1,0 +1,37 @@
+# Hugo generated site
+/public/
+/resources/_gen/
+
+# Hugo build lock
+.hugo_build.lock
+
+# Hugo modules/cache
+.hugo_build.lock
+vendor/
+
+# Local development
+.env
+.env.*
+!.env.example
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs / temporary files
+*.log
+*.tmp
+*.bak
+
+# Secrets / keys
+*.key
+*.pem
+*.p12
+*.pfx
