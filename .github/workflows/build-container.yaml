@@ -37,7 +37,7 @@ jobs:
           push: true
           build-args: |
             HUGO_VERSION=0.135.0
-            HUGO_BASEURL=https://dev.andrewjoy.co.uk/
+            HUGO_BASEURL=https://dev.andrewjoy.co.uk:8443/
           tags: |
             ghcr.io/andrewljoy/andrewjoy.co.uk:dev-${{ github.sha }}
             ghcr.io/andrewljoy/andrewjoy.co.uk:dev-latest
