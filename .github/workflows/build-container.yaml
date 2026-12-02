@@ -1,0 +1,45 @@
+name: Build and publish website container
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and publish
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: |
+            HUGO_VERSION=0.135.0
+            HUGO_BASEURL=https://dev.andrewjoy.co.uk/
+          tags: |
+            ghcr.io/andrewljoy/andrewjoy.co.uk:dev-${{ github.sha }}
+            ghcr.io/andrewljoy/andrewjoy.co.uk:dev-latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/andrewljoy/andrewjoy.co.uk
