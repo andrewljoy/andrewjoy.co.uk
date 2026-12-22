@@ -10,6 +10,10 @@ permissions:
   contents: read
   packages: write
 
+concurrency:
+  group: website-dev-deployment
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -43,3 +47,68 @@ jobs:
             ghcr.io/andrewljoy/andrewjoy.co.uk:dev-latest
           labels: |
             org.opencontainers.image.source=https://github.com/andrewljoy/andrewjoy.co.uk
+
+      - name: Checkout home.arpa
+        uses: actions/checkout@v4
+        with:
+          repository: andrewljoy/home.arpa
+          ref: main
+          path: home.arpa
+          ssh-key: ${{ secrets.HOME_ARPA_DEPLOY_KEY }}
+
+      - name: Update development website image
+        env:
+          IMAGE_TAG: dev-${{ github.sha }}
+        run: |
+          cd home.arpa
+
+          FILE="kubernetes/apps/dev-andrewjoy-web/deployment.yaml"
+
+          python3 - "$FILE" <<'PY'
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          path = Path(sys.argv[1])
+          content = path.read_text()
+
+          image = (
+              "ghcr.io/andrewljoy/andrewjoy.co.uk:"
+              + os.environ["IMAGE_TAG"]
+          )
+
+          pattern = (
+              r"(?m)^(\s*image:\s*)"
+              r"ghcr\.io/andrewljoy/andrewjoy\.co\.uk:"
+              r"[^\s]+$"
+          )
+
+          updated, count = re.subn(
+              pattern,
+              lambda match: match.group(1) + image,
+              content
+          )
+
+          if count != 1:
+              raise SystemExit(
+                  f"Expected one website image, found {count}"
+              )
+
+          path.write_text(updated)
+          PY
+
+          git diff --check
+
+          if git diff --quiet -- "$FILE"; then
+            echo "Website image already up to date"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add "$FILE"
+          git commit -m "Deploy website image ${IMAGE_TAG}"
+          git push origin HEAD:main
