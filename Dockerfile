@@ -1,4 +1,4 @@
-FROM alpine:3.23 AS builder
+FROM alpine:3.25 AS builder
 
 ARG HUGO_VERSION=0.135.0
 ARG HUGO_BASEURL=https://dev.andrewjoy.co.uk/
@@ -22,7 +22,7 @@ RUN hugo \
       --minify \
       --baseURL "${HUGO_BASEURL}" \
       --destination /build/public
-FROM docker.io/nginxinc/nginx-unprivileged:1.29-alpine
+FROM docker.io/nginx/nginx-unprivileged:1.30.9-alpine3.24
 
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder --chown=101:101 /build/public /usr/share/nginx/html
