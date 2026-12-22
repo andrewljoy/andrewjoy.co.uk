@@ -3,7 +3,7 @@ name: Build and publish website container
 on:
   push:
     branches:
-      - master
+      - dev
   workflow_dispatch:
 
 permissions:
