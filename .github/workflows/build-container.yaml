@@ -37,9 +37,9 @@ jobs:
           push: true
           build-args: |
             HUGO_VERSION=0.135.0
-            HUGO_BASEURL=https://dev.andrewjoy.co.uk:8443/
+            HUGO_BASEURL=https://andrewjoy.co.uk/
           tags: |
-            ghcr.io/andrewljoy/andrewjoy.co.uk:dev-${{ github.sha }}
-            ghcr.io/andrewljoy/andrewjoy.co.uk:dev-latest
+            ghcr.io/andrewljoy/andrewjoy.co.uk:prod-${{ github.sha }}
+            ghcr.io/andrewljoy/andrewjoy.co.uk:prod-latest
           labels: |
             org.opencontainers.image.source=https://github.com/andrewljoy/andrewjoy.co.uk
